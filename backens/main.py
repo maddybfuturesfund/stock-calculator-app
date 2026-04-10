@@ -59,3 +59,5 @@ def get_bulk_prices(symbols: str):
         time.sleep(1.5) 
         
     return results
+
+  

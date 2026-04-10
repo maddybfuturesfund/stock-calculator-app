@@ -69,19 +69,26 @@ function App() {
 
   return (
     <div className="App">
+      <h1 className="app-title">PortfolioPulse</h1>
+      <p className="app-subtitle">Smart Portfolio Allocator</p>
       {!isSandbox ? (
-        <StockSelector
-          budget={budget} setBudget={setBudget}
-          allStocks={allStocks} setSelectedTickers={setSelectedTickers}
-          onCalculate={runGreedyAllocation}
-        />
+        <div className="fade-in">
+          <StockSelector
+            budget={budget} setBudget={setBudget}
+            allStocks={allStocks} setSelectedTickers={setSelectedTickers}
+            onCalculate={runGreedyAllocation}
+          />
+        </div>
       ) : (
-        <><SandboxTable
-          budget={budget}
-          portfolio={portfolio}
-          setPortfolio={setPortfolio} /><DiversityPieChart portfolio={portfolio} />
+        <>
+          <div className="sandbox-view fade-in">
+            <SandboxTable
+              budget={budget}
+              portfolio={portfolio}
+              setPortfolio={setPortfolio} /><DiversityPieChart portfolio={portfolio} />
+          </div>
 
-          <button onClick={() => setIsSandbox(false)} style={{ marginTop: '20px' }}>
+          <button className="back-btn" onClick={() => setIsSandbox(false)} style={{ marginTop: '20px' }}>
             ← Edit Stocks & Budget
           </button>
         </>
